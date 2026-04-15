@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smoothie Cycle — Essex County Schools of Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:    #1B4D2E;
+      --green:     #2E7D4F;
+      --leaf:      #4CAF72;
+      --mint:      #E8F5EC;
+      --amber:     #D97706;
+      --amber-lt:  #FEF3C7;
+      --orange:    #EA580C;
+      --teal:      #0F766E;
+      --teal-lt:   #CCFBF1;
+      --charcoal:  #1A1F1C;
+      --slate:     #4B5563;
+      --fog:       #F7F9F7;
+      --rule:      #D1E8D7;
+      --white:     #FFFFFF;
+
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+      --mono:  'DM Mono', monospace;
+
+      --max: 1080px;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--fog);
+      color: var(--charcoal);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── Animations ───────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawLine {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Nav ──────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--forest);
+      border-bottom: 3px solid var(--leaf);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #A7C9B0;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    .hero {
+      background: var(--forest);
+      color: var(--white);
+      padding: clamp(4rem, 10vw, 8rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, #2E7D4F22 0%, transparent 70%),
+        radial-gradient(ellipse 40% 80% at -10% 100%, #4CAF7218 0%, transparent 60%);
+      pointer-events: none;
+    }
+    /* Diagonal stripe accent */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 35%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 18px,
+        #ffffff04 18px,
+        #ffffff04 19px
+      );
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #A7D9B5;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #A7C9B0;
+      font-weight: 300;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-rule {
+      width: 80px;
+      height: 4px;
+      background: var(--leaf);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+      transform-origin: left;
+      animation: drawLine 0.7s 0.3s ease both;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6aad80;
+    }
+    .meta-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* ── Tag Strip ────────────────────────────────────────────────────── */
+    .tag-strip {
+      background: var(--charcoal);
+      padding: 0.85rem var(--gutter);
+      overflow-x: auto;
+    }
+    .tag-strip-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .tag-green  { background: #1B4D2E; color: #4CAF72; border: 1px solid #2E7D4F; }
+    .tag-orange { background: #3D1F0A; color: #FB923C; border: 1px solid #EA580C55; }
+    .tag-teal   { background: #062523; color: #2DD4BF; border: 1px solid #0F766E55; }
+    .tag-amber  { background: #3D2A04; color: #FCD34D; border: 1px solid #D9770655; }
+    .tag-slate  { background: #1F2937; color: #9CA3AF; border: 1px solid #4B556355; }
+
+    /* ── Layout ───────────────────────────────────────────────────────── */
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    section { padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
+    section:nth-child(even) { background: var(--white); }
+
+    /* ── Section Headers ──────────────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .section-number {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--leaf);
+      letter-spacing: 0.1em;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--forest);
+      line-height: 1.1;
+    }
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      color: var(--green);
+      margin-bottom: 0.75rem;
+      margin-top: 2rem;
+    }
+    p {
+      color: var(--slate);
+      max-width: 720px;
+      margin-bottom: 1.1rem;
+    }
+    .section-rule {
+      width: 100%;
+      height: 1px;
+      background: var(--rule);
+      margin-bottom: 2rem;
+      transform-origin: left;
+    }
+
+    /* ── Callout ──────────────────────────────────────────────────────── */
+    .callout {
+      border-left: 4px solid var(--forest);
+      background: var(--mint);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .callout p {
+      margin-bottom: 0.4rem;
+      color: var(--forest);
+      font-style: italic;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout-amber {
+      border-left-color: var(--amber);
+      background: var(--amber-lt);
+    }
+    .callout-amber p { color: #92400E; }
+
+    /* ── Pillar Grid ──────────────────────────────────────────────────── */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .pillar-card {
+      background: var(--fog);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--forest);
+      padding: 1.5rem;
+      border-radius: 0 0 4px 4px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .pillar-card:hover {
+      box-shadow: 0 8px 24px #1B4D2E18;
+      transform: translateY(-2px);
+    }
+    .pillar-card:nth-child(2) { border-top-color: var(--orange); }
+    .pillar-card:nth-child(3) { border-top-color: var(--teal); }
+    .pillar-card:nth-child(4) { border-top-color: var(--amber); }
+    .pillar-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+    .pillar-card:nth-child(2) .pillar-title { color: var(--orange); }
+    .pillar-card:nth-child(3) .pillar-title { color: var(--teal); }
+    .pillar-card:nth-child(4) .pillar-title { color: var(--amber); }
+    .pillar-body { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+
+    /* ── Tables ───────────────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead tr {
+      background: var(--forest);
+      color: var(--white);
+    }
+    thead th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    tbody tr:nth-child(even) { background: var(--fog); }
+    tbody tr { border-bottom: 1px solid var(--rule); }
+    tbody td {
+      padding: 0.7rem 1rem;
+      color: var(--slate);
+      vertical-align: top;
+    }
+    tbody td:first-child {
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    /* Teal-header variant */
+    .table-teal thead tr { background: var(--teal); }
+    .table-amber thead tr { background: var(--amber); }
+
+    /* ── Bullet List ──────────────────────────────────────────────────── */
+    .build-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .build-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--slate);
+      padding: 0.65rem 0.85rem;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+    }
+    .build-list li::before {
+      content: '—';
+      color: var(--leaf);
+      font-weight: 600;
+      flex-shrink: 0;
+      font-family: var(--mono);
+    }
+
+    /* ── Steps ────────────────────────────────────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--rule);
+    }
+    .step {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1rem 0;
+      position: relative;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .step-content { padding-top: 0.4rem; }
+    .step-label {
+      font-weight: 600;
+      color: var(--forest);
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+    .step-desc { font-size: 0.88rem; color: var(--slate); }
+
+    /* ── Sponsors ─────────────────────────────────────────────────────── */
+    .sponsor-row {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .sponsor-card {
+      border: 1px solid var(--rule);
+      background: var(--white);
+      padding: 1.1rem 1.5rem;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 180px;
+    }
+    .sponsor-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--forest);
+    }
+    .sponsor-role { font-size: 0.82rem; color: var(--slate); }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: #6B7280;
+      padding: 2.5rem var(--gutter);
+      border-top: 3px solid var(--forest);
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .footer-sub { font-size: 0.8rem; line-height: 1.6; }
+    .footer-right {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-align: right;
+      line-height: 2;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-meta { gap: 1.25rem; }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Smoothie Cycle</a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#pillars">Pillars</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#event">Event</a></li>
+        <li><a href="#students">Students</a></li>
+        <li><a href="#next-steps">Next Steps</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Student Project &nbsp;//&nbsp; Spring 2026 &nbsp;//&nbsp; Essex County Schools of Technology</p>
+      <h1 class="hero-title">Smoothie<br><em>Cycle</em></h1>
+      <p class="hero-subtitle">A Pedal-Powered, Upcycled &amp; Locally Sourced Initiative</p>
+      <div class="hero-rule"></div>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">Program</span>
+          <span class="meta-value">CTE / Web Design &amp; Culinary</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Event</span>
+          <span class="meta-value">Gaming Event (TBD)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Presented By</span>
+          <span class="meta-value">(TBD)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Sponsors</span>
+          <span class="meta-value">Chick-fil-A &nbsp;·&nbsp; 4-H</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Status</span>
+          <span class="meta-value" style="color:#4CAF72;">Proposal — Ready to Launch</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Tag Strip ─────────────────────────────────────────────────────── -->
+  <div class="tag-strip">
+    <div class="tag-strip-inner">
+      <span class="tag tag-green">Nutrition</span>
+      <span class="tag tag-orange">Upcycling</span>
+      <span class="tag tag-teal">Local Sourcing</span>
+      <span class="tag tag-amber">Energy &amp; Efficiency</span>
+      <span class="tag tag-slate">Community Activation</span>
+    </div>
+  </div>
+
+  <!-- ── Overview ──────────────────────────────────────────────────────── -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">01</span>
+        <h2>The Idea</h2>
+      </div>
+      <hr class="section-rule reveal">
+      <p class="reveal">
+        Smoothie Cycle is a student-led initiative that transforms a pedal-powered blender bike into a live nutrition station at a school gaming event. The project connects five disciplines — web design, culinary arts, environmental sustainability, physical education, and community engagement — into a single, functioning experience.
+      </p>
+      <p class="reveal">
+        Students will source surplus fruits and vegetables from the school cafeteria that would otherwise go unused, supplement with locally donated produce, design nutritionally balanced smoothie recipes, and serve them to gamers and spectators — all powered entirely by human pedaling. A live sensor dashboard, built and maintained by the student team, visualizes the blending process in real time on a screen at the event.
+      </p>
+      <p class="reveal">
+        The result is not a science fair poster. It is a working system — one that feeds people, reduces waste, and demonstrates what students can build when given the tools and the trust to do it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Pillars ────────────────────────────────────────────────────────── -->
+  <section id="pillars">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">02</span>
+        <h2>Project Pillars</h2>
+      </div>
+      <hr class="section-rule reveal">
+      <div class="pillar-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-title">Nutrition</div>
+          <p class="pillar-body">Students design smoothie recipes using USDA nutritional data, targeting macro and micronutrient balance for active gamers and spectators.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-title">Upcycling</div>
+          <p class="pillar-body">Cafeteria fruit and vegetable surplus that would otherwise be discarded is recovered, cleaned, and repurposed — closing a waste loop on campus.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-title">Local Awareness</div>
+          <p class="pillar-body">Community produce donations and locally-sourced ingredients are documented and credited on the dashboard, building awareness of regional food systems.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-title">Energy &amp; Efficiency</div>
+          <p class="pillar-body">The blending process is entirely human-powered. Live sensor data quantifies the energy output required to process each smoothie — making the physics tangible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ───────────────────────────────────────────────────── -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">03</span>
+        <h2>How It Works</h2>
+      </div>
+      <hr class="section-rule reveal">
+
+      <h3 class="reveal">Ingredient Sourcing</h3>
+      <p class="reveal">
+        The culinary department operates as a core project partner. Students will work with culinary staff to identify and recover surplus produce — overripe bananas, unused spinach, bruised citrus — that accumulates in the cafeteria each week. This material, which typically enters the waste stream, becomes the primary ingredient supply for the smoothie station.
+      </p>
+      <p class="reveal">
+        Students will also coordinate outreach to local farms, grocery co-ops, and community gardens within Newark and the surrounding area. All sourced ingredients are documented with their origin — displayed on the live dashboard and printed on each smoothie's ingredient card.
+      </p>
+
+      <h3 class="reveal">The Smoothie Bike</h3>
+      <p class="reveal">
+        The blending mechanism is a pedal bike. When a student, player, or spectator pedals, the rotational energy drives the blender directly — no electrical motor, no outlet required. The physical effort is entirely visible and entirely the point.
+      </p>
+      <div class="callout reveal">
+        <p>One student pedaling at moderate cadence for 45–60 seconds generates enough energy to fully blend a 12 oz smoothie.</p>
+        <p>The dashboard displays exactly how much energy is being expended — making the connection between physical effort and caloric output tangible.</p>
+      </div>
+
+      <h3 class="reveal">The Live Dashboard</h3>
+      <p class="reveal">
+        Mounted on a display at the event, the dashboard streams sensor readings from three physical sensors attached to the bike via a Raspberry Pi 5 — at 10 times per second.
+      </p>
+      <div class="table-wrap reveal">
+        <table class="table-teal">
+          <thead>
+            <tr>
+              <th>Panel</th>
+              <th>Visualization</th>
+              <th>What It Shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Pedal Cadence</td><td>Arc gauge</td><td>Live RPM showing how hard the rider is working</td></tr>
+            <tr><td>Blend Intensity</td><td>Oscilloscope waveform</td><td>MPU-6050 vibration — proxy for smoothie consistency</td></tr>
+            <tr><td>Sound Level</td><td>VU meter (color-coded)</td><td>Ambient sound rising as blend thickens</td></tr>
+            <tr><td>Blend Phase</td><td>Status badge</td><td>Auto-detects Idle / Ramping / Blending / Peak</td></tr>
+            <tr><td>Ingredient Origin</td><td>Origin tag display</td><td>Labels sourced ingredients: cafeteria surplus or donated</td></tr>
+            <tr><td>Session Log</td><td>Live leaderboard</td><td>Top sessions by peak RPM, duration, and smoothies served</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="reveal">The Gaming Event</h3>
+      <p class="reveal">
+        The smoothie station will be deployed at a school-hosted gaming event. Gaming audiences skew young, tend toward high-calorie, low-nutrient snack options, and represent an underserved target for nutrition programming. Placing a functioning, student-built nutrition station in that environment creates a productive contrast that invites conversation.
+      </p>
+      <p class="reveal">
+        Players and spectators will be invited to take a turn pedaling. Smoothies will be served while supplies last. The dashboard will remain visible throughout the event, continuously logging and displaying the team's output.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Event Flow ─────────────────────────────────────────────────────── -->
+  <section id="event">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">04</span>
+        <h2>Event Day Flow</h2>
+      </div>
+      <hr class="section-rule reveal">
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Activity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ingredient Sourcing</td>
+              <td>Culinary dept. + community donations provide surplus fruits &amp; vegetables. Students inventory, clean, and prep ingredients the day before the event.</td>
+            </tr>
+            <tr>
+              <td>Station Setup</td>
+              <td>Blender bike is positioned at the gaming event entrance. Dashboard monitor is mounted for spectator visibility. Ingredient origin labels are displayed.</td>
+            </tr>
+            <tr>
+              <td>Live Blending</td>
+              <td>A student volunteer or spectator pedals the bike. Sensors capture RPM, vibration, and sound in real time. Dashboard updates live on screen.</td>
+            </tr>
+            <tr>
+              <td>Distribution</td>
+              <td>Completed smoothies are served to players and spectators with a printed ingredient card noting nutrition info and ingredient origin.</td>
+            </tr>
+            <tr>
+              <td>Data Capture</td>
+              <td>Each blend session is logged — capturing duration, peak RPM, and estimated calories burned pedaling vs. calories delivered in the smoothie.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stakeholders ───────────────────────────────────────────────────── -->
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">05</span>
+        <h2>Stakeholders &amp; Partners</h2>
+      </div>
+      <hr class="section-rule reveal">
+      <div class="table-wrap reveal">
+        <table class="table-amber">
+          <thead>
+            <tr><th>Stakeholder</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Student Team</td><td>Project leads — sensor integration, dashboard design, smoothie recipes, marketing, and event coordination</td></tr>
+            <tr><td>Culinary Department</td><td>Surplus ingredient recovery, food safety compliance, recipe collaboration</td></tr>
+            <tr><td>Community Partners</td><td>Local farms, grocery stores, or markets donating produce for the event</td></tr>
+            <tr><td>Chick-fil-A</td><td>Event sponsor — supporting ingredients, supplies, and community nutrition awareness</td></tr>
+            <tr><td>4-H</td><td>Program sponsor — aligned with 4-H pillars of health, community, and hands-on learning</td></tr>
+            <tr><td>Administration</td><td>Facilities support, PR, potential grant or community engagement documentation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="reveal" style="margin-top:2.5rem;">Sponsors</h3>
+      <div class="sponsor-row">
+        <div class="sponsor-card reveal">
+          <span class="sponsor-name">Chick-fil-A</span>
+          <span class="sponsor-role">Event &amp; Nutrition Sponsor</span>
+        </div>
+        <div class="sponsor-card reveal">
+          <span class="sponsor-name">4-H</span>
+          <span class="sponsor-role">Program &amp; Community Sponsor</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── What Students Build ────────────────────────────────────────────── -->
+  <section id="students">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">06</span>
+        <h2>What Students Build &amp; Learn</h2>
+      </div>
+      <hr class="section-rule reveal">
+      <p class="reveal">Every deliverable in this project is student-created. The team will produce:</p>
+      <ul class="build-list">
+        <li class="reveal">Sensor wiring and Raspberry Pi 5 hardware integration</li>
+        <li class="reveal">Python backend for real-time data collection and WebSocket streaming</li>
+        <li class="reveal">React-based live dashboard with multiple visualization types (Web Design)</li>
+        <li class="reveal">SQLite session logging and leaderboard system</li>
+        <li class="reveal">Smoothie recipe design using nutritional analysis tools (Culinary)</li>
+        <li class="reveal">Ingredient sourcing coordination with culinary staff and community partners</li>
+        <li class="reveal">Marketing materials — event flyers, social media graphics, sponsor recognition</li>
+        <li class="reveal">Event coordination — logistics, station setup, volunteer scheduling, guest experience</li>
+        <li class="reveal">Event setup, operation, and live documentation</li>
+        <li class="reveal">Post-event data report: smoothies served, peak RPM, calories pedaled vs. delivered</li>
+      </ul>
+      <div class="callout callout-amber reveal" style="margin-top:2rem;">
+        <p>This is a full-stack project in the truest sense — spanning hardware, software, food systems, and community engagement.</p>
+        <p>Every component is student-authored, student-operated, and student-documented.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Next Steps ─────────────────────────────────────────────────────── -->
+  <section id="next-steps">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-number">07</span>
+        <h2>Next Steps</h2>
+      </div>
+      <hr class="section-rule reveal">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-label">Culinary Partnership</div>
+            <div class="step-desc">Confirm culinary department partnership and identify first produce recovery cycle</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-label">Hardware Integration</div>
+            <div class="step-desc">Procure sensor components (~$20 total) and complete hardware integration on the bike</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-label">Recipe &amp; Materials</div>
+            <div class="step-desc">Finalize smoothie recipes with nutritional analysis; design ingredient cards and marketing materials</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-label">Event Coordination</div>
+            <div class="step-desc">Coordinate with gaming event organizers on date, space, sponsor visibility, and display setup</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <div class="step-label">Full System Test</div>
+            <div class="step-desc">Run complete test — sensors, dashboard, blending — one week before the event</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">06</div>
+          <div class="step-content">
+            <div class="step-label">Execute Event</div>
+            <div class="step-desc">Execute event, collect data, serve smoothies, document live</div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">07</div>
+          <div class="step-content">
+            <div class="step-label">Post-Event Report</div>
+            <div class="step-desc">Compile post-event report and present findings to school administration and sponsors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Smoothie Cycle</div>
+        <div class="footer-sub">
+          Nutrition. Sustainability. Human Power. Student-Built.<br>
+          A Work-Based Learning / Community Outreach Initiative
+        </div>
+      </div>
+      <div class="footer-right">
+        Essex County Schools of Technology<br>
+        Newark, NJ<br>
+        CTE: Web Design &amp; Culinary<br>
+        Spring 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Scroll Reveal ──────────────────────────────────────────────────── -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
